@@ -49,7 +49,7 @@ def main(argv=None) -> None:
     p.add_argument("--lr", type=float, default=5e-5, help="learning rate; 2e-4 when starting from CharSpot, 2e-5 for --quantize-aware")
     p.add_argument("--pixels", type=int, default=16, help="batch size in units of 256x256 pixels (48 on a 24 GB GPU)")
     p.add_argument("--workers", type=int, default=4)
-    p.add_argument("--add-characters", default="", help="characters to add to the list, for example 𠮷髙")
+    p.add_argument("--add-characters", default="", help="characters to add to the list, for example 圡")
     p.add_argument("--quantize-aware", action="store_true", help="train with 4/8-bit weights in the forward pass: a short last stage before export")
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     p.add_argument("--seed", type=int, default=0)

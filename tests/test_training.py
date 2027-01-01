@@ -84,3 +84,11 @@ def test_quantization_is_stable(model):
     w = model.tail.cls.weight.data[:64]
     once = fake_quantize("tail.cls.weight", w)
     assert float((once - w).abs().max()) < float(w.abs().max()) / 20
+
+
+def test_new_characters():
+    m = PhiganModel.load(ROOT / "weights")
+    n = len(m.characters)
+    m.add_characters(["圡", "日"])
+    assert m.characters[n:] == ["圡"] == m.config["characters"][n:] and m.index["圡"] == n
+    assert m.classify_line(torch.zeros(1, 3, 704)).shape[-1] == n + 1

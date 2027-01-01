@@ -65,6 +65,41 @@ each line and reads it as a whole. Where they disagree, their probabilities deci
 
 `read` runs both parts. `read_crop` runs only the reader.
 
+## How well does it read?
+
+Share of texts read **without a single mistake**, in percent. The exam was made before training, kept locked, and opened once, for the finished 1.0.
+
+| | Pictures | Phigan 1.0 | PhiLook 1.10.0 | Phigan, original labels | PhiLook, original labels |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Signs, whole photos | 100 | **86.2** | 84.4 | 82.2 | 80.4 |
+| Street text, cropped | 341 | **87.3** | 83.4 | 70.2 | 65.5 |
+| Receipts, whole photos | 80 | **93.5** | 88.3 | 90.3 | 84.3 |
+| Receipts from another source ¹ | 70 | 96.0 | **96.7** | 94.9 | 96.0 |
+| Handwriting, whole pages | 144 | **70.9** | 68.5 | 69.4 | 66.7 |
+| Old books, cropped lines | 500 | **85.0** | 59.6 | 80.1 | 48.8 |
+| Manga speech bubbles, cropped | 400 | **95.2** | 92.2 | 95.2 | 92.2 |
+| Difficult manga text, cropped | 200 | **91.6** | 77.9 | 91.6 | 77.9 |
+| Manga, whole pages | 96 | **95.5** | 94.5 | 95.5 | 94.5 |
+| Average of the first six | | **86.5** | 80.2 | 81.2 | 73.6 |
+
+¹ Share of Japanese characters found, because this source does not label every line.
+
+PhiLook is our own Android app. Its version 1.10.0 combines several OCR models, PP-OCRv6 among them, with a dictionary and a language model, and is what Phigan
+was made to replace. Please read the numbers with this in mind:
+
+* **We aimed higher.** The goal was 90 for each kind and 93 on average. Handwriting (70.9), old books (85.0), signs (86.2) and street text (87.3) are not there yet.
+* **One step back.** On the second set of receipts PhiLook finds slightly more: 96.7 against 96.0.
+* **The labels were corrected first.** Public data sets contain wrong labels. Before the exam was opened, another model (Muse Ember) copied every line twice without seeing the label or
+  any answer of Phigan or PhiLook. A label was replaced only if both copies agreed against it, and a line left out only if both marked it as unreadable. Manga and lines
+  with personal data were not sent and keep their labels. 43 pairs of an old and a modern form of one kanji that labels often mix up, such as `敎` and `教`, count as equal. The last two columns show the same
+  answers with the untouched labels.
+* **Cropped means cropped.** Street text, books and speech bubbles were given to the reader directly. When Phigan has to find the text itself in such tight crops, it does worse: on our
+  practice set, speech bubbles fall from 96.5 to 88.5. Use `read_crop` for pictures that are already cut out.
+* Not scored: spaces, punctuation, brackets and symbols, upper against lower case, and the long vowel mark `ー`, which labels mix up with dashes. So a text counted as
+  perfect can still differ in these.
+
+It is careful rather than quick: about 0.3 seconds for one line or speech bubble, 8 to 20 seconds for a photo with 20 to 45 lines, on four cores of a 2.1 GHz server CPU.
+
 ## Limits
 
 * Japanese only. Latin letters and digits inside Japanese text are read, other languages are not.

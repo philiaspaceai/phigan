@@ -66,6 +66,41 @@ baris dan membacanya sebagai satu kesatuan. Kalau keduanya berbeda, peluang dari
 
 `read` menjalankan keduanya. `read_crop` hanya menjalankan pembacanya.
 
+## Seberapa tepat?
+
+Persentase tulisan yang terbaca **tanpa satu pun kesalahan**. Soal ujiannya dibuat sebelum latihan, dikunci, dan dibuka sekali saja untuk versi 1.0 yang sudah jadi.
+
+| | Gambar | Phigan 1.0 | PhiLook 1.10.0 | Phigan, kunci asli | PhiLook, kunci asli |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Papan, foto utuh | 100 | **86.2** | 84.4 | 82.2 | 80.4 |
+| Tulisan di jalan, potongan | 341 | **87.3** | 83.4 | 70.2 | 65.5 |
+| Struk, foto utuh | 80 | **93.5** | 88.3 | 90.3 | 84.3 |
+| Struk dari sumber lain ¹ | 70 | 96.0 | **96.7** | 94.9 | 96.0 |
+| Tulisan tangan, halaman utuh | 144 | **70.9** | 68.5 | 69.4 | 66.7 |
+| Buku lama, potongan baris | 500 | **85.0** | 59.6 | 80.1 | 48.8 |
+| Balon manga, potongan | 400 | **95.2** | 92.2 | 95.2 | 92.2 |
+| Tulisan manga yang sulit, potongan | 200 | **91.6** | 77.9 | 91.6 | 77.9 |
+| Manga, halaman utuh | 96 | **95.5** | 94.5 | 95.5 | 94.5 |
+| Rata-rata enam yang pertama | | **86.5** | 80.2 | 81.2 | 73.6 |
+
+¹ Persentase huruf Jepang yang ditemukan, karena sumber ini tidak memberi kunci untuk semua baris.
+
+PhiLook adalah aplikasi Android buatan kami. Versi 1.10.0 menggabungkan beberapa model OCR, termasuk PP-OCRv6, dengan kamus dan model bahasa, dan itulah yang mau digantikan
+Phigan. Waktu membaca angkanya, perhatikan hal-hal ini:
+
+* **Targetnya lebih tinggi.** Sasarannya 90 untuk tiap jenis dan rata-rata 93. Tulisan tangan (70,9), buku lama (85,0), papan (86,2), dan tulisan di jalan (87,3) belum sampai.
+* **Ada satu yang turun.** Di kumpulan struk kedua, PhiLook menemukan sedikit lebih banyak: 96,7 lawan 96,0.
+* **Kuncinya dibetulkan dulu.** Data publik memuat kunci yang salah. Sebelum ujian dibuka, model lain (Muse Ember) menyalin tiap baris dua kali tanpa melihat kuncinya maupun jawaban Phigan dan
+  PhiLook. Kunci diganti hanya kalau kedua salinan sepakat berbeda darinya, dan baris dikeluarkan hanya kalau dua-duanya menandainya tidak terbaca. Manga dan baris yang
+  memuat data pribadi tidak dikirim, jadi kuncinya tetap. 43 pasang bentuk lama dan modern dari kanji yang sama, misalnya `敎` dan `教`, sering tertukar di kuncinya, jadi dianggap setara. Dua kolom terakhir adalah jawaban yang sama
+  dengan kunci yang tidak diubah.
+* **Potongan berarti potongan.** Tulisan di jalan, buku, dan balon manga diberikan langsung ke pembacanya. Kalau Phigan harus mencari sendiri tulisan di potongan sesempit itu, hasilnya lebih
+  buruk: di soal latihan kami, balon turun dari 96,5 ke 88,5. Pakai `read_crop` untuk gambar yang sudah dipotong.
+* Tidak dinilai: spasi, tanda baca, kurung dan simbol, huruf besar atau kecil, serta tanda panjang `ー`, yang di kuncinya sering tertukar dengan tanda hubung. Jadi tulisan
+  yang dihitung sempurna masih bisa berbeda di bagian itu.
+
+Phigan teliti, tapi tidak cepat: sekitar 0,3 detik untuk satu baris atau balon, dan 8 sampai 20 detik untuk foto berisi 20 sampai 45 baris, di empat inti CPU server 2,1 GHz.
+
 ## Batasannya
 
 * Hanya bahasa Jepang. Huruf Latin dan angka di dalam tulisan Jepang terbaca, bahasa lain tidak.

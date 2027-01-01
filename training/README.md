@@ -46,7 +46,7 @@ python -m phigan_training.train --out ../runs/mine --data ../data/mine:0.5 --syn
 The number after each colon is its share of the pictures. `--pixels 48` fills a 24 GB GPU. Watch `line` and `char` go down and `correct` go up.
 The result is a moving average of the weights, saved every five minutes.
 
-New characters: add `--add-characters 𠮷髙` and make sure they appear in your data.
+New characters: add `--add-characters 圡` and make sure they appear in your data.
 
 ## 4. Get ready for 4 bits
 
