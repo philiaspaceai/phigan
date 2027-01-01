@@ -19,6 +19,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--models", help="folder with another set of model files, for example your own fine-tuned Phigan")
     p.add_argument("--version", action="version", version=f"phigan {__version__}")
     a = p.parse_args(argv)
+    for stream in (sys.stdout, sys.stderr):             # Windows pipes use an old code page without Japanese by default
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
 
     from .engine import Phigan
     ocr, failed = Phigan(a.models, a.threads), 0
