@@ -1,0 +1,22 @@
+Phigan
+Copyright 2027 Philia Space
+
+Licensed under the Apache License, Version 2.0. The code, the trained weights (weights/) and the ONNX files (src/phigan/models/) are covered by it.
+
+This product includes or is derived from:
+
+CharSpot v2-base (manga-ocr-charspot 2.2.2) by muscgab, Apache License 2.0
+  https://huggingface.co/muscgab/manga-ocr-charspot-v2-base
+  Phigan's recogniser is a fine-tuned and extended version of it: a line reader was added and all weights were trained further.
+  Unchanged source files: training/phigan_training/charspot/v2.py and charspot_v2.py.
+  Its own notice (NOTICE.md) says, in short: the model was continued from the first charspot-base, which was trained from random
+  initialisation. Its real training crops come from JustANormalTinkerer/animetext-ocr (CC BY-NC-SA 4.0) and the author's private manga corpora,
+  with pseudo-labels voted by Hayai v2.5 Nova, PaddleOCR-VL-For-Manga and the author's own models. Its synthetic crops come from the author's
+  own renderer. It contains no training images, fonts or manga scans.
+  Ported and modified: the picture preparation, character detection and reading order code in src/phigan/recognizer.py.
+
+PP-OCRv6 medium text detection by PaddlePaddle, Apache License 2.0
+  https://huggingface.co/PaddlePaddle/PP-OCRv6_medium_det_onnx
+  src/phigan/models/detector.onnx holds its weights converted to 8 bits. They were not trained further.
+
+The training data and the tools used to label it are listed in CREDITS.md.

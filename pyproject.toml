@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phigan"
+version = "1.0.0"
+description = "Japanese OCR for signs, receipts, handwriting, books and manga. Small, offline, CPU only."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Philia Space" }]
+keywords = ["ocr", "japanese", "manga", "handwriting", "receipt", "onnx", "text-recognition"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Natural Language :: Japanese",
+  "Topic :: Scientific/Engineering :: Image Recognition",
+]
+dependencies = ["numpy>=1.24", "opencv-python-headless>=4.8", "onnxruntime>=1.20"]
+
+[project.optional-dependencies]
+train = ["torch>=2.4", "onnx>=1.17", "safetensors>=0.4", "pillow>=10", "fonttools>=4.40"]
+test = ["pytest>=8", "pillow>=10"]
+
+[project.scripts]
+phigan = "phigan.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/philiaspaceai/phigan"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+phigan = ["models/*"]
