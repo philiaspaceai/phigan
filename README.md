@@ -95,6 +95,8 @@ was made to replace. Please read the numbers with this in mind:
   answers with the untouched labels.
 * **Cropped means cropped.** Street text, books and speech bubbles were given to the reader directly. When Phigan has to find the text itself in such tight crops, it does worse: on our
   practice set, speech bubbles fall from 96.5 to 88.5. Use `read_crop` for pictures that are already cut out.
+* **PhiLook likes some margin around cropped text** and did not get any in this exam. With a margin it scores 68.0 instead of 65.5 on street text, 50.7 instead of 48.8 on old books,
+  91.5 instead of 92.2 on speech bubbles and 79.4 instead of 77.9 on difficult manga text (original labels). Phigan stays ahead on all four.
 * Not scored: spaces, punctuation, brackets and symbols, upper against lower case, and the long vowel mark `ー`, which labels mix up with dashes. So a text counted as
   perfect can still differ in these.
 

@@ -96,6 +96,8 @@ Phigan. Waktu membaca angkanya, perhatikan hal-hal ini:
   dengan kunci yang tidak diubah.
 * **Potongan berarti potongan.** Tulisan di jalan, buku, dan balon manga diberikan langsung ke pembacanya. Kalau Phigan harus mencari sendiri tulisan di potongan sesempit itu, hasilnya lebih
   buruk: di soal latihan kami, balon turun dari 96,5 ke 88,5. Pakai `read_crop` untuk gambar yang sudah dipotong.
+* **PhiLook lebih cocok dengan potongan yang diberi tepi,** sedangkan di ujian ini tidak ada tepinya. Dengan tepi, nilainya 68,0 (bukan 65,5) di tulisan jalan, 50,7 (bukan 48,8) di buku lama,
+  91,5 (bukan 92,2) di balon manga, dan 79,4 (bukan 77,9) di tulisan manga yang sulit, semuanya dengan kunci asli. Phigan tetap unggul di keempatnya.
 * Tidak dinilai: spasi, tanda baca, kurung dan simbol, huruf besar atau kecil, serta tanda panjang `ー`, yang di kuncinya sering tertukar dengan tanda hubung. Jadi tulisan
   yang dihitung sempurna masih bisa berbeda di bagian itu.
 
